@@ -5,6 +5,8 @@ import { join } from 'node:path'
 import test from 'node:test'
 import { collectContent, isPublishCommand, isPublishTool, readSourcesFromPaths } from '../src/collect.js'
 
+const FAKE_KEY = 'sk-' + 'z'.repeat(24)
+
 function makeRepo() {
   const dir = mkdtempSync(join(tmpdir(), 'redact-repo-'))
   writeFileSync(join(dir, 'README.md'), '# Demo\n\n价格：199 元\n库存：12 件\n', 'utf8')
@@ -95,11 +97,11 @@ test('a command that merely mentions git push is not a publish intent', () => {
 test('a credential in the publish command itself is visible to the scanner', () => {
   const result = collectContent({
     name: 'pwsh',
-    args: { command: 'git push origin main && echo sk-zzzzzzzzzzzzzzzzzzzzzzzz' },
+    args: { command: 'git push origin main && echo ' + FAKE_KEY },
     cwd: process.cwd(),
   })
   assert.equal(result.applicable, true)
-  assert.match(result.sources.map(function (source) { return source.text }).join('\n'), /sk-zzzzzzzzzzzzzzzzzzzzzzzz/)
+  assert.equal(result.sources.map(function (source) { return source.text }).join('\n').includes(FAKE_KEY), true)
 })
 
 test('readSourcesFromPaths reads explicit documents and refuses directories outside the text list', () => {

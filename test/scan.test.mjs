@@ -2,11 +2,13 @@ import { strict as assert } from 'node:assert'
 import test from 'node:test'
 import { CATEGORIES, describeFinding, scanSources, scanText } from '../src/scan.js'
 
+const FAKE_KEY = 'sk-' + 'z'.repeat(24)
+
 const draft = [
   '产品价格：199 元',
   '库存：12 件',
   '客户名称：王总',
-  'api_key = sk-zzzzzzzzzzzzzzzzzzzzzzzz',
+  'api_key = ' + FAKE_KEY,
   '发布日期：待确认',
 ].join('\n')
 
@@ -31,7 +33,7 @@ test('the five commercial categories are all detected with their line numbers', 
 test('a live credential is never echoed in the scan result', () => {
   const result = scanText(draft, { source: 'draft.md' })
   const serialized = JSON.stringify(result)
-  assert.equal(/sk-zzzzzzzzzzzzzzzzzzzzzzzz/.test(serialized), false, 'raw secret appeared in the scan result')
+  assert.equal(serialized.includes(FAKE_KEY), false, 'raw secret appeared in the scan result')
   const secret = result.findings.find(function (finding) { return finding.category === 'secret' })
   assert.equal(secret.match, '[已隐藏]')
   assert.equal(secret.severity, 'critical')
@@ -39,7 +41,8 @@ test('a live credential is never echoed in the scan result', () => {
 })
 
 test('a placeholder-shaped credential is unconfirmed, not a live secret', () => {
-  const result = scanText('api_key = sk-xxxxxxxxxxxxxxxx', { source: 'draft.md' })
+  const placeholder = 'sk-' + 'x'.repeat(16)
+  const result = scanText('api_key = ' + placeholder, { source: 'draft.md' })
   const secret = result.findings.find(function (finding) { return finding.category === 'secret' })
   assert.equal(secret, undefined)
   const unconfirmed = result.findings.find(function (finding) { return finding.category === 'unconfirmed' })
@@ -131,10 +134,10 @@ test('scanning stops at the configured finding cap and reports truncation', () =
 
 test('a secret on a later part of a long line still has a visible redacted snippet', () => {
   const filler = '说明文字 '.repeat(40)
-  const result = scanText(filler + 'api_key = sk-zzzzzzzzzzzzzzzzzzzzzzzz', { source: 'long.html' })
+  const result = scanText(filler + 'api_key = ' + FAKE_KEY, { source: 'long.html' })
   const secret = result.findings.find(function (finding) { return finding.category === 'secret' })
   assert.ok(secret)
-  assert.equal(/sk-zzzz/.test(secret.snippet), false)
+  assert.equal(secret.snippet.includes(FAKE_KEY.slice(0, 8)), false)
   assert.equal(secret.snippet.includes('[已隐藏]'), true)
 })
 

@@ -196,7 +196,7 @@ test('a rejected item keeps blocking after a fresh scan', async () => {
 })
 
 test('a live credential blocks and never reaches the state file or denial text', async () => {
-  const secret = 'sk-zzzzzzzzzzzzzzzzzzzzzzzz'
+  const secret = 'sk-' + 'z'.repeat(24)
   const h = setup({})
   const out = await h.call('publish_page', { text: 'api_key = ' + secret })
   assert.equal(out.result.kind, 'deny')
