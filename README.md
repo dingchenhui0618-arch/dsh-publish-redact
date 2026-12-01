@@ -108,6 +108,8 @@ dsh plugin --profile <你的 profile> add github:dingchenhui0618-arch/dsh-publis
 
 ![发布闸门：一次真实扫描后的放行清单，5 项中 1 项已放行、1 项已拒绝，闸门仍处于拦截状态](docs/screenshot-1.png)
 
+截图来自本机真实 DSH 会话。示例稿件里的凭据文本已在制图时抹去；清单本身仍以 `[已隐藏]` 呈现，不保留原始值。
+
 ### Agent 工具
 
 | 工具 | 作用 |
