@@ -1,0 +1,13 @@
+node_modules/
+*.log
+
+# Local machine state and credentials never enter the repository
+.env
+.env.*
+.npmrc
+publish-redact.json
+.publish-redact-state.json
+*.pem
+*.key
+*.p12
+*.pfx

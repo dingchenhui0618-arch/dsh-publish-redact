@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Publish redact",
+    "description": "Scan drafts for prices, stock, credentials, customer names and unconfirmed fields, then release each checklist item before publishing."
+  }
+}

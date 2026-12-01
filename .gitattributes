@@ -1,0 +1,5 @@
+# src/ is hand-written; lib/ is produced by scripts/build.mjs. Both are committed.
+# Normalise to LF so a Windows checkout does not turn every line into a diff.
+* text=auto eol=lf
+*.png binary
+*.ico binary

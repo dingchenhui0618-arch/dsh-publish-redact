@@ -1,0 +1,71 @@
+{
+  "name": "dsh-publish-redact",
+  "version": "0.1.0",
+  "engines": { "node": ">=20", "dsh": ">=0.2.1-rc.2 <0.3.0" },
+  "description": "Publish gate for DeepSeek Harness: scans drafts and pages for prices, stock, credentials, customer names and unconfirmed fields, turns every hit into a per-item release checklist, and blocks export or publish while any item is unapproved.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "docs",
+    "screenshots.json",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "preflight": "node scripts/preflight.mjs",
+    "prepack": "node scripts/build.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ],
+      "platform": "web"
+    }
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "publish",
+    "redact",
+    "export",
+    "release-gate",
+    "checklist",
+    "secrets"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dingchenhui0618-arch/dsh-publish-redact.git"
+  },
+  "homepage": "https://github.com/dingchenhui0618-arch/dsh-publish-redact#readme",
+  "bugs": {
+    "url": "https://github.com/dingchenhui0618-arch/dsh-publish-redact/issues"
+  },
+  "author": "dingchenhui0618-arch",
+  "license": "MIT"
+}
